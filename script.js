@@ -59,11 +59,11 @@ const io = new IntersectionObserver(entries => {
 }, { threshold: 0.12 });
 revealEls.forEach(el => io.observe(el));
 
-// Show photo.jpg if it exists
+// Show photo.jpeg if it exists
 const photo = document.getElementById('photo');
 const img = new Image();
-img.onload = () => { photo.style.backgroundImage = "url('photo.jpg')"; photo.classList.remove('no-photo'); };
-img.src = 'photo.jpg';
+img.onload = () => { photo.style.backgroundImage = "url('photo.jpeg')"; photo.classList.remove('no-photo'); };
+img.src = 'photo.jpeg';
 
 document.getElementById('year').textContent = new Date().getFullYear();
 
