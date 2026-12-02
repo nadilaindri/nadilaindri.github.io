@@ -513,3 +513,53 @@ a.more { text-decoration: none; }
   .lang-switch { margin-left: auto; }
   .menu-toggle { margin-left: .6rem; }
 }
+
+/* PRINT / SAVE AS PDF
+   Printing this page straight from the browser used to come out almost blank:
+   the reveal-on-scroll animation never fires in a print render, the resume tabs
+   hide two panes out of three, and the project slider scrolls sideways so only
+   the first cards fit on the sheet. These rules lay the whole page out flat. */
+@media print {
+  body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  /* reveal-on-scroll never runs while printing, so show every block */
+  .reveal, .reveal.show { opacity: 1 !important; transform: none !important; transition: none !important; }
+
+  /* controls that mean nothing on paper */
+  .topbar, .menu-toggle, .lang-switch, .nav-cv, .nav-cv-mobile,
+  .arrow, .slider-dots, .slide .more, .cert-view, .c-form, .photo-tag { display: none !important; }
+
+  /* the typing layer can be caught mid-word; .ghost already holds the full name */
+  .intro .headline .ghost { visibility: visible !important; }
+  .intro .headline .type-layer { display: none !important; }
+
+  /* print all three resume tabs instead of only the active one */
+  .tabs { display: none !important; }
+  .pane { display: block !important; animation: none !important; }
+  .pane + .pane { margin-top: 2.4rem; }
+
+  /* the slider scrolls sideways on screen; on paper lay the projects out as a grid */
+  .slider { overflow: visible !important; margin: 0; }
+  .slides {
+    display: grid !important; grid-template-columns: repeat(2, 1fr); gap: 1rem;
+    overflow: visible !important; scroll-snap-type: none !important; padding: 0;
+  }
+  .slide {
+    flex: none !important; width: auto !important; min-width: 0 !important;
+    box-shadow: none; border: 1px solid var(--border); padding: .8rem;
+  }
+  /* a shorter screenshot and tighter copy fit two rows of cards on one sheet
+     instead of one, which is the difference between a 12- and a 10-page export */
+  .slide .shot { aspect-ratio: 16 / 9; margin-bottom: 1.4rem; }
+  .slide h4 { font-size: 1rem; }
+  .slide p { font-size: .82rem; line-height: 1.45; }
+  /* the badge overhangs the screenshot, so shrink it to clear the tag below */
+  .slide .shot-badge { width: 42px; height: 42px; bottom: -1.1rem; font-size: 1.15rem; border-width: 3px; }
+
+  /* never leave the copyright line stranded on a sheet of its own */
+  .foot { break-before: avoid; }
+
+  /* keep a card whole rather than split it across two sheets */
+  .slide, .xp-item, .cert-card, .edu-item, .group, .steps li, .contact-card { break-inside: avoid; }
+  .section { padding-top: 1.4rem; padding-bottom: 1.4rem; }
+}
