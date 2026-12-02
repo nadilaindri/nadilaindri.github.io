@@ -79,6 +79,8 @@ const ID_TEXT = {
   pj8: "Mengembangkan aplikasi mobile Jobshub bagi pencari kerja untuk melihat lowongan, mencari berdasarkan posisi, memfilter dan mengurutkan lowongan berdasarkan tanggal posting, serta menyimpan lowongan. Dibangun dengan Flutter.",
   pj9: "Mengembangkan dashboard back office untuk program MBKM (Merdeka Belajar Kampus Merdeka) yang digunakan admin untuk mengelola pendaftar, dosen, mitra, program akademik, mata kuliah, berita, dan file. Dibangun dengan React JS.",
   pj10: "Mengembangkan website publik program MBKM Binawan yang menampilkan program dan fasilitas, berita dan publikasi, klien, serta informasi kontak untuk calon mahasiswa. Dibangun dengan React JS.",
+  pj11: "Menjalankan system integration testing untuk platform inti asuransi JMA Syariah, mencakup setup produk, polis individu dan group, klaim dan reasuransi, serta finance. Menyusun skenario uji import polis, menelusuri defect bersama tim developer, dan menulis user manual New Business untuk polis group dan individu.",
+  pj12: "Menjalankan system integration testing untuk platform inti ASYKI, penyedia asuransi jiwa mikro syariah, mencakup new business polis group dan individu, agency, marketing, POS, klaim, finance, accounting, dan laporan. Menulis user manual untuk tiap modul, termasuk aplikasi mobile Ikhtiar Umrah dan e-ticket.",
   viewProject: "Lihat Proyek",
   contactTitle: "Mari bekerja sama.",
   getInTouch: "Hubungi saya",

@@ -145,7 +145,9 @@ document.querySelectorAll('.cert-card').forEach(card => card.addEventListener('c
 document.getElementById('certClose').addEventListener('click', () => certModal.close());
 certModal.addEventListener('click', e => { if (e.target === certModal) certModal.close(); });
 
-// Project slider: load each card's screenshot from Google Drive (data-drive)
+// Project slider: each card's screenshot comes from Google Drive (data-drive),
+// which is what every card uses today, or from an image file committed to this
+// repo (data-img="images/foo.jpg") when a project has no Drive link.
 const driveImage = (id, w = 1000) => {
   const img = new Image();
   img.referrerPolicy = 'no-referrer'; // Google Drive blocks images requested with a referrer
@@ -154,16 +156,24 @@ const driveImage = (id, w = 1000) => {
   img.src = sources.shift();
   return img;
 };
-slideEls.forEach(slide => {
+const slideImage = (slide, w = 1000) => {
+  const local = (slide.dataset.img || '').trim();
+  if (local) { const img = new Image(); img.src = local; return img; }
   const id = slide.dataset.drive && driveId(slide.dataset.drive);
-  if (!id) return;
+  return id ? driveImage(id, w) : null;
+};
+// A cached image can finish loading before onload is attached, so run the
+// handler straight away when that has already happened.
+const whenLoaded = (img, fn) => { img.onload = fn; if (img.complete && img.naturalWidth) fn(); };
+slideEls.forEach(slide => {
+  const img = slideImage(slide);
+  if (!img) return;
   const shot = slide.querySelector('.shot');
-  const img = driveImage(id);
   img.alt = slide.querySelector('h4').textContent + ' screenshot';
-  img.onload = () => {
+  whenLoaded(img, () => {
     if (img.naturalHeight > img.naturalWidth) shot.classList.add('portrait');
     shot.querySelector('.mock')?.replaceWith(img);
-  };
+  });
 });
 
 // Hide social icons that don't have a link yet
@@ -192,19 +202,21 @@ document.querySelectorAll('.soc[href="#"]').forEach(a => a.remove());
 // View Project: show the project screenshot in a pop-up (reuses the certificate modal)
 slideEls.forEach(slide => {
   const btn = slide.querySelector('button.more');
-  const id = slide.dataset.drive && driveId(slide.dataset.drive);
-  if (!btn || !id) return;
+  if (!btn) return;
+  // A project with no screenshot yet has nothing to show, so drop the button
+  // rather than leaving one that does nothing when clicked.
+  if (!slideImage(slide)) { btn.remove(); return; }
   btn.addEventListener('click', () => {
     const title = slide.querySelector('h4').textContent;
     document.getElementById('cIssuer').textContent = slide.querySelector('.tag-type').textContent;
     document.getElementById('cTitle').textContent = title;
     const box = document.getElementById('cImg');
     box.innerHTML = '';
-    const img = driveImage(id, 1600);
+    const img = slideImage(slide, 1600);
     img.alt = title + ' screenshot';
     const tryFallback = img.onerror; // driveImage's fallback to the second Drive URL
     img.onerror = () => {
-      if (img.src.includes('/thumbnail')) tryFallback();
+      if (typeof tryFallback === 'function' && img.src.includes('/thumbnail')) tryFallback();
       else box.innerHTML = '<div class="empty"><i class="mdi mdi-image-off-outline"></i>Preview is unavailable right now.</div>';
     };
     box.appendChild(img);
