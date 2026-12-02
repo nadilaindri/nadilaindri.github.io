@@ -59,11 +59,14 @@ const io = new IntersectionObserver(entries => {
 }, { threshold: 0.12 });
 revealEls.forEach(el => io.observe(el));
 
-// Show photo.jpeg if it exists
+// Show photo.jpeg if it exists.
+// Bump the ?v= number in PHOTO_SRC every time the photo file is replaced, so
+// browsers and the GitHub Pages CDN load the new image instead of a cached one.
+const PHOTO_SRC = 'photo.jpeg?v=2';
 const photo = document.getElementById('photo');
 const img = new Image();
-img.onload = () => { photo.style.backgroundImage = "url('photo.jpeg')"; photo.classList.remove('no-photo'); };
-img.src = 'photo.jpeg';
+img.onload = () => { photo.style.backgroundImage = `url('${PHOTO_SRC}')`; photo.classList.remove('no-photo'); };
+img.src = PHOTO_SRC;
 
 document.getElementById('year').textContent = new Date().getFullYear();
 

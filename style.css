@@ -274,7 +274,7 @@ ul, ol { list-style: none; }
 .intro-photo { position: relative; justify-self: center; width: min(340px, 100%); }
 .intro-photo .photo {
   width: 100%; aspect-ratio: 1; height: auto; margin: 0; border-radius: 50%; border: 10px solid #fff;
-  background: #eef1f5 center/cover no-repeat; display: grid; place-items: center; position: relative; z-index: 1;
+  background: #eef1f5 center 25%/cover no-repeat; display: grid; place-items: center; position: relative; z-index: 1;
   box-shadow: 0 0 0 1px var(--border), 0 24px 48px rgba(30,42,58,.16);
 }
 .photo span { display: none; }
